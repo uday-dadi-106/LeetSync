@@ -14,16 +14,37 @@
  * }
  */
 class Solution {
-    static int hight(TreeNode root){
+   /* static int hight(TreeNode root){
         if(root==null){
             return 0;
         }
         int l=hight(root.left);
         int r=hight(root.right);
         return 1+Math.max(l,r);
+    }*/
+    static int check(TreeNode root){
+        if(root==null){
+            return 0;
+        }
+        int left=check(root.left);
+        if(left==-1){
+            return -1;
+        }
+        int right=check(root.right);
+        if(right==-1){
+            return -1;
+        }
+        if(Math.abs(left-right)>1){
+           return -1;
+        }
+        return Math.max(left,right)+1;
     }
     public boolean isBalanced(TreeNode root) {
-       if(root==null){
+       if(check(root)==-1){
+        return false;
+       }
+       return true;
+      /* if(root==null){
         return true;
        }
        int l=hight(root.left);
@@ -36,6 +57,6 @@ class Solution {
        if(left==false||right==false){
         return false;
        }
-       return true;
+       return true;*/
     }
 }
