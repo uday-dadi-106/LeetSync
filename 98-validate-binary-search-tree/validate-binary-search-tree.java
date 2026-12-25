@@ -26,8 +26,8 @@ class Solution {
         }
     }
     public boolean isValidBST(TreeNode root) {
-        Long min=Long.MIN_VALUE;
-        Long max=Long.MAX_VALUE;
+        long min=Long.MIN_VALUE;
+        long max=Long.MAX_VALUE;
         boolean ans=solve(root,min,max);
         return ans;
     }
